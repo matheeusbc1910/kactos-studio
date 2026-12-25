@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Sítio Feliz</title>
+<style>
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; min-height: 100%; background: #79b947; color: #3b2a1a; font: 20px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; align-items: center; }
+.cena { width: 100%; max-width: 520px; height: 46vh; background: #79b947 url(cena.png) center bottom / cover no-repeat; image-rendering: pixelated; }
+main { width: calc(100% - 28px); max-width: 480px; margin: -26px 0 24px; padding: 24px 20px; background: #f6e6c7; border: 4px solid #754625; border-radius: 18px; text-align: center; }
+h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.15; color: #467d32; }
+.erro h1 { color: #a8402a; }
+p { margin: 0 0 18px; }
+.botao { display: block; padding: 17px 12px; border: 3px solid #754625; border-radius: 14px; background: #f5c344; color: #3b2a1a; font-size: 24px; font-weight: 700; text-decoration: none; }
+.botao:active { background: #e2ae2c; }
+.botao:focus-visible { outline: 4px solid #2f6fa8; outline-offset: 3px; }
+.dica { margin: 18px 0 0; font-size: 17px; color: #5f4630; }
+</style>
+</head>
+<body>
+<div class="cena" role="img" aria-label="Sítio Feliz"></div>
+<main id="caixa">
+<h1 id="titulo">Tudo certo!</h1>
+<p id="texto">Sua conta foi confirmada. Agora é só voltar para o jogo.</p>
+<a class="botao" id="botao" href="intent://voltar#Intent;scheme=sitiofeliz;package=com.sitiofeliz.jogo;end">Voltar para o jogo</a>
+<p class="dica" id="dica">Se abrir a Play Store, toque em Jogar. Ou saia do navegador e abra o Sítio Feliz.</p>
+</main>
+<script>
+// ?r=ok | erro | link: só o resultado. Nenhum código, nome ou e-mail passa por esta página.
+var T = {
+  pt: { ok: ["Tudo certo!", "Sua conta foi confirmada. Agora é só voltar para o jogo."], erro: ["Não deu para entrar", "Volte para o jogo e toque em Entrar com o Google de novo."], link: ["Este link não vale mais", "Volte para o jogo e toque em Entrar com o Google de novo."], b: "Voltar para o jogo", d: "Se abrir a Play Store, toque em Jogar. Ou saia do navegador e abra o Sítio Feliz." },
+  en: { ok: ["All set!", "Your account is confirmed. Now just go back to the game."], erro: ["Could not sign in", "Go back to the game and try signing in with Google again."], link: ["This link is no longer valid", "Go back to the game and try signing in with Google again."], b: "Back to the game", d: "If the Play Store opens, tap Play. Or leave the browser and open Sítio Feliz." },
+  es: { ok: ["¡Todo listo!", "Tu cuenta fue confirmada. Ahora vuelve al juego."], erro: ["No se pudo entrar", "Vuelve al juego e intenta entrar con Google otra vez."], link: ["Este enlace ya no vale", "Vuelve al juego e intenta entrar con Google otra vez."], b: "Volver al juego", d: "Si se abre Play Store, toca Jugar. O sal del navegador y abre Sítio Feliz." }
+};
+var l = (navigator.language || "pt").slice(0, 2), t = T[l] || T.pt, r = new URLSearchParams(location.search).get("r");
+var m = r === "erro" || r === "link" ? r : "ok", $ = function (i) { return document.getElementById(i); };
+if (T[l] && l !== "pt") document.documentElement.lang = l;
+$("titulo").textContent = t[m][0]; $("texto").textContent = t[m][1]; $("botao").textContent = t.b; $("dica").textContent = t.d;
+if (m !== "ok") $("caixa").className = "erro";
+// Tenta voltar sozinho. Só funciona da 0.12 em diante (link sitiofeliz://voltar) e se o navegador
+// deixar; senão não acontece nada e a pessoa usa o botão.
+if (m === "ok") setTimeout(function () { location.href = "sitiofeliz://voltar"; }, 600);
+</script>
+</body>
+</html>
